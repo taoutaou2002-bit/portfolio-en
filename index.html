@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bahaa Eddine Taoutaou — Digital Marketing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0b0f1a;
+    --navy-2: #111827;
+    --navy-3: #1c2639;
+    --navy-card: #161d2e;
+    --electric: #3b82f6;
+    --electric-dim: rgba(59,130,246,0.12);
+    --electric-border: rgba(59,130,246,0.3);
+    --text-primary: #f0f4ff;
+    --text-secondary: #8b96b0;
+    --text-muted: #4d5a73;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.14);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11,15,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.1rem;
+    color: var(--text-primary); text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--electric); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    color: var(--text-secondary); text-decoration: none;
+    font-size: 0.875rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--text-primary); }
+  .nav-cta {
+    background: var(--electric); color: #fff !important;
+    padding: 0.45rem 1.1rem; border-radius: 6px;
+    font-weight: 600 !important;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px; z-index: 0;
+    background: radial-gradient(ellipse, rgba(59,130,246,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 760px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--electric-dim);
+    border: 1px solid var(--electric-border);
+    color: #93bbfd; font-size: 0.8rem; font-weight: 500;
+    padding: 0.3rem 0.9rem; border-radius: 999px;
+    margin-bottom: 1.8rem; letter-spacing: 0.03em;
+  }
+  .hero-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--electric); display: block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.4rem;
+  }
+  h1 .accent { color: var(--electric); }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--text-secondary);
+    max-width: 560px; margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem; }
+  .btn-primary {
+    background: var(--electric); color: #fff;
+    padding: 0.75rem 1.8rem; border-radius: 8px;
+    font-weight: 600; text-decoration: none; font-size: 0.95rem;
+    transition: opacity 0.2s, transform 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { opacity: 0.87; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--text-primary);
+    padding: 0.75rem 1.8rem; border-radius: 8px;
+    font-weight: 600; text-decoration: none; font-size: 0.95rem;
+    border: 1px solid var(--border-hover);
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-ghost:hover { border-color: var(--electric-border); background: var(--electric-dim); }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; border: 1.5px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    max-width: 640px; width: 100%; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .stat-cell {
+    background: var(--navy-card);
+    padding: 1.4rem 1rem; text-align: center;
+  }
+  .stat-cell + .stat-cell { border-left: 1px solid var(--border); }
+  .stat-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem; font-weight: 700; color: var(--text-primary);
+    letter-spacing: -0.03em;
+  }
+  .stat-number .unit { font-size: 1rem; color: var(--electric); font-weight: 600; }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.75rem; color: var(--electric); font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-label::before { content:''; width: 28px; height: 1px; background: var(--electric); display: block; }
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700; letter-spacing: -0.03em;
+    margin-bottom: 0.6rem; line-height: 1.2;
+  }
+  .section-intro { color: var(--text-secondary); max-width: 540px; margin-bottom: 3.5rem; font-size: 1rem; }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+  .skill-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .skill-card:hover { border-color: var(--electric-border); transform: translateY(-3px); }
+  .skill-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--electric-dim); border: 1px solid var(--electric-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1rem;
+  }
+  .skill-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .skill-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tag {
+    background: var(--navy-3); border: 1px solid var(--border);
+    color: var(--text-secondary); font-size: 0.72rem; font-weight: 500;
+    padding: 0.25rem 0.65rem; border-radius: 999px;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 180px 1fr;
+    gap: 2rem; padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-date { color: var(--text-muted); font-size: 0.82rem; font-weight: 500; padding-top: 0.25rem; line-height: 1.5; }
+  .exp-right {}
+  .exp-title-row { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.35rem; }
+  .exp-role { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 600; }
+  .exp-company {
+    font-size: 0.82rem; font-weight: 600; color: var(--electric);
+    background: var(--electric-dim); border: 1px solid var(--electric-border);
+    padding: 0.2rem 0.7rem; border-radius: 999px;
+  }
+  .exp-desc { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.6; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li {
+    font-size: 0.88rem; color: var(--text-secondary); padding-left: 1.1rem; position: relative; line-height: 1.6;
+  }
+  .exp-bullets li::before { content: '↗'; position: absolute; left: 0; color: var(--electric); font-size: 0.75rem; top: 3px; }
+  .exp-highlights { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.2rem; }
+  .highlight-badge {
+    display: flex; align-items: center; gap: 0.4rem;
+    background: var(--navy-3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.5rem 0.9rem;
+    font-size: 0.8rem; font-weight: 500;
+  }
+  .highlight-badge .num { color: var(--electric); font-weight: 700; font-size: 1rem; }
+
+  /* ── PROJECTS ── */
+  .projects-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
+    gap: 2rem; 
+  }
+  .project-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .project-card:hover { border-color: var(--electric-border); transform: translateY(-4px); }
+  .project-thumb {
+    height: 180px;
+    background: var(--navy-3);
+    display: flex; align-items: center; justify-content: center;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .project-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .project-body { padding: 1.75rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .project-info h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .project-info p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.25rem; }
+  .project-stats { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .pstat { text-align: center; flex: 1; min-width: 80px; }
+  .pstat-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
+  .pstat-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .project-links-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .project-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    color: var(--electric); font-size: 0.85rem; font-weight: 600; text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 0.65rem; }
+
+  /* ── TOOLS SECTION ── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .tool-card {
+    background: var(--navy-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .tool-card:hover {
+    border-color: var(--electric-border);
+    transform: translateY(-3px);
+  }
+  .tool-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 0.85rem;
+  }
+  .tool-badge-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: var(--navy-3); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tool-badge-icon svg {
+    width: 22px; height: 22px;
+  }
+  .tool-header h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem; font-weight: 600;
+  }
+  .tool-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ── ABOUT / CERTS ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .avatar-area {
+    display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+  }
+  .avatar {
+    width: 160px; height: 160px; border-radius: 50%;
+    background: var(--navy-3); border: 3px dashed var(--electric-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; color: var(--text-muted); text-align: center;
+    flex-shrink: 0;
+  }
+  .contact-chips { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+  .chip {
+    display: flex; align-items: center; gap: 0.75rem;
+    background: var(--navy-card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.6rem 1rem;
+    font-size: 0.82rem; color: var(--text-secondary); text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .chip:hover { border-color: var(--electric-border); }
+  .chip-icon { font-size: 1rem; flex-shrink: 0; }
+  .about-text h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .about-text p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem; }
+  .cert-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; }
+  .cert-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    background: var(--navy-card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.7rem 1rem; font-size: 0.83rem;
+  }
+  .cert-badge {
+    width: 28px; height: 28px; border-radius: 6px;
+    background: var(--electric-dim); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700; color: var(--electric);
+  }
+  .cert-info .cert-name { font-weight: 500; color: var(--text-primary); }
+  .cert-info .cert-provider { font-size: 0.75rem; color: var(--text-muted); }
+
+  /* ── LANGUAGES ── */
+  .lang-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+  .lang-pill {
+    background: var(--navy-3); border: 1px solid var(--border);
+    border-radius: 999px; padding: 0.4rem 1rem;
+    font-size: 0.82rem; font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    color: var(--text-muted); font-size: 0.82rem;
+  }
+  footer a { color: var(--electric); text-decoration: none; }
+
+  /* ── DIVIDER ── */
+  .full-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    nav ul { display: none; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .exp-date { padding-bottom: 0.25rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr; }
+    .stat-cell + .stat-cell { border-left: none; border-top: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Bahaa<span>.</span></a>
+  <ul>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="mailto:taoutaoubahaaeddine@gmail.com" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Open to new opportunities</div>
+    <h1>Bahaa Eddine<br><span class="accent">Taoutaou</span></h1>
+    <p class="hero-sub">Community Manager &amp; Digital Marketing Officer — specialized in SEO, traffic acquisition, e-commerce, and high-performance campaign management.</p>
+    <div class="hero-actions">
+      <a href="mailto:taoutaoubahaaeddine@gmail.com" class="btn-primary">Contact me ↗</a>
+      <a href="https://www.linkedin.com/in/bahaa-eddine-taoutaou" target="_blank" class="btn-ghost">LinkedIn →</a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-cell">
+        <div class="stat-number">+40<span class="unit">%</span></div>
+        <div class="stat-label">SEO Growth</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">400K<span class="unit"> MAD</span></div>
+        <div class="stat-label">Revenue generated (1 month)</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">100K<span class="unit">+</span></div>
+        <div class="stat-label">Events/30d tracked</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">Expertise</div>
+    <h2>Key Skills</h2>
+    <p class="section-intro">A set of digital skills focused on performance and growth.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🔍</div>
+      <h3>SEO &amp; Content</h3>
+      <p>On-page/off-page optimization strategies, engaging content creation, technical audits, and ranking tracking.</p>
+      <div class="skill-tags">
+        <span class="tag">SEO On-Page</span>
+        <span class="tag">Content Writing</span>
+        <span class="tag">Keyword Research</span>
+        <span class="tag">Google Search Console</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📣</div>
+      <h3>Paid Advertising</h3>
+      <p>Launch, monitoring, and optimization of multi-platform campaigns with a strong focus on ROAS and CPA.</p>
+      <div class="skill-tags">
+        <span class="tag">Meta Ads</span>
+        <span class="tag">Google Ads</span>
+        <span class="tag">TikTok Ads</span>
+        <span class="tag">A/B Testing</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📊</div>
+      <h3>Analytics &amp; KPIs</h3>
+      <p>Advanced audience tracking, funnel analysis, and data-driven reporting to drive performance.</p>
+      <div class="skill-tags">
+        <span class="tag">Google Analytics</span>
+        <span class="tag">GTM</span>
+        <span class="tag">Meta Pixel</span>
+        <span class="tag">KPI Dashboards</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📧</div>
+      <h3>CRM &amp; Email Marketing</h3>
+      <p>Email campaign management, audience segmentation, and conversion workflow automation.</p>
+      <div class="skill-tags">
+        <span class="tag">ActiveCampaign</span>
+        <span class="tag">Email Automation</span>
+        <span class="tag">Lead Nurturing</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🛒</div>
+      <h3>E-commerce &amp; Web</h3>
+      <p>Management and optimization of online stores, WordPress site creation, and product performance tracking.</p>
+      <div class="skill-tags">
+        <span class="tag">WordPress</span>
+        <span class="tag">WooCommerce</span>
+        <span class="tag">Conversion Rate</span>
+        <span class="tag">UX</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤝</div>
+      <h3>Community &amp; Influence</h3>
+      <p>Social community management, brand image management, and influencer strategy development.</p>
+      <div class="skill-tags">
+        <span class="tag">Instagram</span>
+        <span class="tag">Facebook</span>
+        <span class="tag">TikTok</span>
+        <span class="tag">Influence Marketing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <div class="section-label">Journey</div>
+    <h2>Professional Experience</h2>
+    <p class="section-intro">Two solid agency experiences, with measurable results.</p>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-date">March 2025<br>— June 2026</div>
+      <div class="exp-right">
+        <div class="exp-title-row">
+          <div class="exp-role">Community Manager / Marketing Officer</div>
+          <span class="exp-company">Interakt Agency</span>
+        </div>
+        <p class="exp-desc">Multi-client management of digital presence, from launch to performance monitoring.</p>
+        <ul class="exp-bullets">
+          <li>Supported Animalmarket.ma from launch to its first revenue milestone of 400,000 MAD in a single month.</li>
+          <li>Developed event campaigns for Mandarin Palace Tanger, resulting in a net increase in profitability.</li>
+          <li>Managed and optimized 4 websites (Animalmarket.ma, Petwash, Mandarinpalacetanger.com, Groupemcerecrutement.ma).</li>
+          <li>Managed social media communities for 4 distinct brands.</li>
+          <li>Launched and optimized advertising campaigns on Meta, Google, and TikTok Ads.</li>
+          <li>Advanced tracking: +100K events tracked / 30 days on Animalmarket.ma.</li>
+        </ul>
+        <div class="exp-highlights">
+          <div class="highlight-badge"><span class="num">400K</span> MAD revenue / month</div>
+          <div class="highlight-badge"><span class="num">100K+</span> events / 30d</div>
+          <div class="highlight-badge"><span class="num">4</span> brands managed</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">May 2024<br>— Feb 2025</div>
+      <div class="exp-right">
+        <div class="exp-title-row">
+          <div class="exp-role">Content Writer, Community Manager &amp; SEO</div>
+          <span class="exp-company">YM Africa</span>
+        </div>
+        <p class="exp-desc">Managed several media websites within the Moroccan startup and employment ecosystem.</p>
+        <ul class="exp-bullets">
+          <li>Managed and optimized 6 startup websites (Stagiaires.ma, Start-up.ma, DRH.ma, MBA.ma, Bourses-etudiants.ma, Dates-concours).</li>
+          <li>Implemented SEO strategies that generated +40% traffic growth.</li>
+          <li>Created engaging content to attract and retain target audiences.</li>
+          <li>Managed email campaigns and CRM via ActiveCampaign.</li>
+        </ul>
+        <div class="exp-highlights">
+          <div class="highlight-badge"><span class="num">+40%</span> SEO traffic</div>
+          <div class="highlight-badge"><span class="num">6</span> sites managed</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="section-label">Achievements</div>
+    <h2>Projects &amp; Clients</h2>
+    <p class="section-intro">Some notable projects with concrete results.</p>
+  </div>
+  <div class="projects-grid">
+
+    <!-- PROJECT 1: ANIMALMARKET.MA -->
+    <div class="project-card reveal">
+      <div class="project-thumb">
+        <img src="https://drive.google.com/thumbnail?id=1c4f4C3yHzigHxFvMIJpCFHk4S5ClQJwe&sz=w1000" alt="Animalmarket Branding">
+      </div>
+      <div class="project-body">
+        <div class="project-info">
+          <h3>Animalmarket.ma</h3>
+          <p>End-to-end support for the launch of a pet products e-commerce site — strategy, ads, community, and tracking.</p>
+          <div class="project-stats">
+            <div class="pstat"><div class="pstat-num">400K MAD</div><div class="pstat-label">Revenue month 1</div></div>
+            <div class="pstat"><div class="pstat-num">100K+</div><div class="pstat-label">Events / 30d</div></div>
+            <div class="pstat"><div class="pstat-num">+5K</div><div class="pstat-label">Followers / year</div></div>
+          </div>
+        </div>
+        <div class="project-links-row">
+          <a href="https://animalmarket.ma" target="_blank" class="project-link">View site →</a>
+          <a href="https://instagram.com/animalmarket.ma" target="_blank" class="project-link" style="color: #e1306c;">Instagram →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: MANDARIN PALACE -->
+    <div class="project-card reveal">
+      <div class="project-thumb">
+        <img src="https://drive.google.com/thumbnail?id=1pCZ-vwXUALUr_22wDNShxaQX5aoaT1yv&sz=w1000" alt="Mandarin Palace Branding">
+      </div>
+      <div class="project-body">
+        <div class="project-info">
+          <h3>Mandarin Palace Tanger</h3>
+          <p>Strategic promotional and event campaigns for a restaurant — profitability up year over year.</p>
+          <div class="project-stats">
+            <div class="pstat"><div class="pstat-num">↑ Profitability</div><div class="pstat-label">vs prev. year</div></div>
+            <div class="pstat"><div class="pstat-num">+8K</div><div class="pstat-label">Followers</div></div>
+          </div>
+        </div>
+        <div class="project-links-row">
+          <a href="https://mandarinpalacetanger.com" target="_blank" class="project-link">View site →</a>
+          <a href="https://www.instagram.com/mandarinpalacetanger" target="_blank" class="project-link" style="color: #e1306c;">Instagram →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3: YM AFRICA -->
+    <div class="project-card reveal">
+      <div class="project-thumb">
+        <img src="https://drive.google.com/thumbnail?id=1j_PsGvKRPbuAK03ypqscW1gixwOEykOP&sz=w1000" alt="YM Africa Branding">
+      </div>
+      <div class="project-body">
+        <div class="project-info">
+          <h3>YM Africa</h3>
+          <p>Managed media and startup ecosystems in Morocco. Deployed intensive content strategies and on-page optimizations.</p>
+          <div class="project-stats">
+            <div class="pstat"><div class="pstat-num">+40%</div><div class="pstat-label">SEO Traffic</div></div>
+            <div class="pstat"><div class="pstat-num">4 / wk</div><div class="pstat-label">Blogs / Site</div></div>
+            <div class="pstat"><div class="pstat-num">6</div><div class="pstat-label">Sites managed</div></div>
+          </div>
+        </div>
+        <div class="project-links-row">
+          <a href="https://www.stagiaires.ma" target="_blank" class="project-link">Stagiaires.ma →</a>
+          <a href="https://www.start-up.ma" target="_blank" class="project-link">Start-up.ma →</a>
+          <a href="https://www.bourses-etudiants.ma" target="_blank" class="project-link">Bourses-etudiants.ma →</a>
+          <a href="https://www.mba.ma" target="_blank" class="project-link">MBA.ma →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 4: NINJA SELLERS -->
+    <div class="project-card reveal">
+      <div class="project-thumb">
+        <img src="https://drive.google.com/thumbnail?id=1L_NWA9DdOkZaidOfDhzBcOupSHivGj3p&sz=w1000" alt="Ninja Sellers Branding">
+      </div>
+      <div class="project-body">
+        <div class="project-info">
+          <h3>E-commerce Bootcamp — Ninja Sellers</h3>
+          <p>Built the website for the e-commerce training bootcamp using WordPress, managed inbound leads, and automated conversions.</p>
+          <div class="project-stats">
+            <div class="pstat"><div class="pstat-num">WordPress</div><div class="pstat-label">Site built</div></div>
+            <div class="pstat"><div class="pstat-num">Auto leads</div><div class="pstat-label">CRM</div></div>
+          </div>
+        </div>
+        <div class="project-links-row">
+          <a href="https://camp.ninjasellers.com" target="_blank" class="project-link">View site →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- TOOLS SECTION -->
+<section id="tools">
+  <div class="reveal">
+    <div class="section-label">Tech Stack</div>
+    <h2>Tools &amp; Technologies</h2>
+    <p class="section-intro">The key tools I use daily to drive my projects and maximize performance.</p>
+  </div>
+  <div class="tools-grid">
+    
+    <!-- WORDPRESS -->
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+        </div>
+        <h3>WordPress</h3>
+      </div>
+      <p>Building conversion-optimized websites, managing themes and e-commerce extensions like WooCommerce.</p>
+    </div>
+
+    <!-- SHOPIFY -->
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <h3>Shopify</h3>
+      </div>
+      <p>Setting up high-performing e-commerce stores, optimizing the purchase funnel, and managing complex product catalogs.</p>
+    </div>
+
+    <!-- META -->
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </div>
+        <h3>Meta (FB / IG)</h3>
+      </div>
+      <p>Launching and scaling high-ROAS advertising campaigns, advanced audience targeting, and daily community management.</p>
+    </div>
+
+    <!-- LINKEDIN -->
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <h3>LinkedIn</h3>
+      </div>
+      <p>B2B branding strategies, professional network management, and qualified lead acquisition.</p>
+    </div>
+
+    <!-- GOOGLE -->
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" r="8" cy="11"/><path d="m21 21-4.3-4.3"/></svg>
+        </div>
+        <h3>Google Ecosystem</h3>
+      </div>
+      <p>Advanced Google Ads management, SEO tracking via Google Search Console, and in-depth data analysis with Google Analytics.</p>
+    </div>
+
+    <!-- TIKTOK -->
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        </div>
+        <h3>TikTok</h3>
+      </div>
+      <p>Creating conversion-focused creative ad campaigns (TikTok Ads) and analyzing viral trends.</p>
+    </div>
+
+    <!-- CAPCUT -->
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/></svg>
+        </div>
+        <h3>CapCut</h3>
+      </div>
+      <p>Ultra-fast editing of short-form content (Reels, TikTok, Shorts), adding dynamic captions and visual effects to boost engagement.</p>
+    </div>
+
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="avatar-area reveal">
+      
+<div class="avatar" style="padding:0;border:none;overflow:hidden;">
+  <img src="https://media.licdn.com/dms/image/v2/D4E03AQGo4VCemqAgsA/profile-displayphoto-shrink_200_200/B4EZQ4LYeGGYAY-/0/1736109296408?e=1782950400&v=beta&t=i4qBeY_x20ERzwYlybJ8m6zvce24oU6W-7Fo4af2YEQ" alt="Bahaa Eddine Taoutaou" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+</div>
+
+      <div class="contact-chips">
+        <a href="mailto:taoutaoubahaaeddine@gmail.com" class="chip">
+          <span class="chip-icon">✉️</span> taoutaoubahaaeddine@gmail.com
+        </a>
+        <a href="tel:+212624457698" class="chip">
+          <span class="chip-icon">📱</span> +212 624 457 698
+        </a>
+        <a href="https://www.linkedin.com/in/bahaa-eddine-taoutaou" target="_blank" class="chip">
+          <span class="chip-icon">💼</span> LinkedIn
+        </a>
+      </div>
+      <div class="lang-row">
+        <span class="lang-pill">🇲🇦 Arabic</span>
+        <span class="lang-pill">🇫🇷 French</span>
+        <span class="lang-pill">🇬🇧 English</span>
+      </div>
+    </div>
+
+    <div class="about-text reveal">
+      <div class="section-label">About</div>
+      <h2>Who am I?</h2>
+      <p>Passionate about digital marketing, SEO, and e-commerce site management, I combine content creation expertise with a strong appetite for data and performance. My goal: turn every digital channel into a measurable growth engine.</p>
+      <p>Currently pursuing a Master's in E-business &amp; Digital Marketing at ENCG Settat (class of 2026), I'm looking to put my skills into practice in ambitious, demanding environments.</p>
+
+      <h3 style="margin-top:2rem;margin-bottom:0.75rem;">Certifications</h3>
+      <div class="cert-list">
+        <div class="cert-item">
+          <div class="cert-badge">GA</div>
+          <div class="cert-info">
+            <div class="cert-name">Google Analytics for Beginners</div>
+            <div class="cert-provider">Google Academy</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-badge">HS</div>
+          <div class="cert-info">
+            <div class="cert-name">Email Marketing &amp; SEO</div>
+            <div class="cert-provider">HubSpot Academy</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-badge">CO</div>
+          <div class="cert-info">
+            <div class="cert-name">Sales Fundamentals</div>
+            <div class="cert-provider">Coursera</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:2rem;margin-bottom:0.75rem;">Education</h3>
+      <div class="cert-list">
+        <div class="cert-item">
+          <div class="cert-badge" style="font-size:0.6rem">MSc</div>
+          <div class="cert-info">
+            <div class="cert-name">Master's in E-business &amp; Digital Marketing — 2024–2026</div>
+            <div class="cert-provider">ENCG Settat</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-badge" style="font-size:0.6rem">LP</div>
+          <div class="cert-info">
+            <div class="cert-name">Professional Bachelor's in Marketing &amp; Digital Communication — 2022</div>
+            <div class="cert-provider">ENCG Settat</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Bahaa Eddine Taoutaou — <a href="mailto:taoutaoubahaaeddine@gmail.com">taoutaoubahaaeddine@gmail.com</a></p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
